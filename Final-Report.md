@@ -32,7 +32,7 @@
 
 | รายการ | รายละเอียด | ไฟล์ที่เกี่ยวข้อง |
 |--------|-------------|-------------------|
-| การตั้งค่าฐานข้อมูล PostgreSQL / Redis | `.env` ใช้ชื่อ repo `zalive` แทนข้อความต้นแบบ `repo-name` กำหนด `DATABASE_URL`, `TEST_DATABASE_URL` ชี้ไปยัง `zalive_db` บน `zpostgressql:5432` (แก้จาก 5433) กำหนด `ZALIVE_POSTGRES_*`, `ZALIVE_REDIS_*`, `ALBERT_REDIS_URL` ระบุไฟล์รหัสผ่านที่ `/run/secrets/zalive_postgres_password` และ `/run/secrets/zalive_zredis_password` (สร้างโดยผู้ดูแลระบบที่มีสิทธิ์ root, chmod 600) | `.env` |
+| การตั้งค่าฐานข้อมูล PostgreSQL / Redis | `.env` ใช้ชื่อ repo `zalive` แทนข้อความต้นแบบ `repo-name` กำหนด `DATABASE_URL`, `TEST_DATABASE_URL` ชี้ไปยัง `zalive_db` บน `zpostgresql:5432` (แก้จาก 5433) กำหนด `ZALIVE_POSTGRES_*`, `ZALIVE_REDIS_*`, `ALBERT_REDIS_URL` ระบุไฟล์รหัสผ่านที่ `/run/secrets/zalive_postgres_password` และ `/run/secrets/zalive_zredis_password` (สร้างโดยผู้ดูแลระบบที่มีสิทธิ์ root, chmod 600) | `.env` |
 | การกำหนดค่ารหัสผ่านฐานข้อมูล | ไม่ hardcode รหัสผ่านจริงใน `.env` อีกต่อไป ใช้ `REPLACE_WITH_PASSWORD` เป็นตัวแทน และให้อ่านรหัสผ่านจริงจากไฟล์ใน `/run/secrets/` ตอนรันจริง | `.env` |
 | Bandit configuration (อ่านอัตโนมัติ) | เขียน `.bandit` ใหม่เป็นรูปแบบ YAML ที่ bandit 1.9.4 อ่านได้ (เดิมเป็น INX จึงค่าสkip ไม่มีผล ทำให้ bandit รายงาน 126 ประเด็น) ระบุ skips ที่มีเหตุผล (B110 graceful degradation, B404/B603 subprocess tooling, B108 tmp dir, B607 path processing, B608 whitelisted SQL, B104 bind ค่าเริ่มต้น) และ exclude `venv`, `.venv`, `logs`, `certs`, `__pycache__`, `.git` | `.bandit` |
 | Makefile ใช้คอนฟิก bandit ชัดเจน | target `security` / `security-verbose` ระบุ `-c bandit.yaml` เพื่อให้ `make security` รายงานจริงแทนการพึ่งการค้นหาคอนฟิกอัตโนมัติที่ไม่น่าเชื่อถือ | `Makefile` |

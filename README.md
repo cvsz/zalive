@@ -37,6 +37,10 @@ cp .env.example .env
 If using an external PostgreSQL/Redis backend, create the password files **before** starting
 (requires root/sudo because `/run/secrets` is owned by root):
 
+The Compose `albert-server` service joins the external Docker network `zpostgresql_network`.
+Use `zpostgresql` as the PostgreSQL hostname and `zredis` for Redis; do not configure a fixed
+container IP. Zalive uses its own database (`zalive_db`) and role on the shared PostgreSQL service.
+
 ```bash
 sudo mkdir -p /run/secrets
 sudo openssl rand -base64 32 | sudo tee /run/secrets/zalive_postgres_password > /dev/null

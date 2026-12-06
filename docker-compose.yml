@@ -43,6 +43,7 @@ services:
       start_period: 10s
     networks:
       - albert-network
+      - zpostgresql_network
 
   mitmproxy:
     image: mitmproxy/mitmproxy:12.2.3
@@ -133,3 +134,6 @@ services:
 networks:
   albert-network:
     driver: bridge
+  zpostgresql_network:
+    name: zpostgresql_network
+    external: true
