@@ -196,7 +196,7 @@ logger.addFilter(_request_id_filter)
 # the wrong server. Match the port the Albert deployment actually binds (see
 # gunicorn_conf.py / ALBERT_HTTP_PORT). Read from the environment rather than .env
 # so the client does not pull the admin token and cert paths into its own process.
-DEFAULT_ALBERT_URL = "http://127.0.0.1:" + os.environ.get("ALBERT_HTTP_PORT", "18090")
+DEFAULT_ALBERT_URL = "http://0.0.0.0:" + os.environ.get("ALBERT_HTTP_PORT", "18090")
 ALBERT_ENDPOINTS = {
     "drm_handshake": "/deviceservices/drmHandshake",
     "device_activation": "/deviceservices/deviceActivation",

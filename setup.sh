@@ -102,7 +102,7 @@ Type=simple
 User=$USER
 WorkingDirectory=$CURRENT_DIR
 Environment=PATH=$CURRENT_DIR/venv/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=$CURRENT_DIR/venv/bin/python albert_server.py --host 127.0.0.1 --port 18090 --ssl-cert $CURRENT_DIR/certs/server.crt --ssl-key $CURRENT_DIR/certs/server.key
+ExecStart=$CURRENT_DIR/venv/bin/python albert_server.py --host 0.0.0.0 --port 18090 --ssl-cert $CURRENT_DIR/certs/server.crt --ssl-key $CURRENT_DIR/certs/server.key
 Restart=on-failure
 RestartSec=5
 
@@ -181,16 +181,16 @@ main() {
     echo ""
     echo "To start the server manually:"
     echo "  source venv/bin/activate"
-    echo "  python albert_server.py --host 127.0.0.1 --port 18090 --ssl-cert certs/server.crt --ssl-key certs/server.key"
+    echo "  python albert_server.py --host 0.0.0.0 --port 18090 --ssl-cert certs/server.crt --ssl-key certs/server.key"
     echo ""
     echo "To start the mitmproxy for firmware restore:"
     echo "  mitmproxy -s firmware_restore_proxy.py --set block_global=false"
     echo ""
     echo "To activate a device:"
-    echo "  python activate_device.py --albert-url http://127.0.0.1:18090"
+    echo "  python activate_device.py --albert-url http://0.0.0.0:18090"
     echo ""
     echo "Note: For HTTPS, you'll need to trust the self-signed certificate on the device."
-    echo "The server binds to 127.0.0.1 by default. Set ALBERT_HOST=0.0.0.0 only for intentional LAN access."
+    echo "The server binds to 0.0.0.0 by default. Set ALBERT_HOST=127.0.0.1 only for loopback-only access."
     echo "Do not redirect Apple service domains in /etc/hosts."
 }
 

@@ -36,7 +36,7 @@ LOGGING_KEYWORDS_HOSTS = [
 
 # Resolve local Albert server address.
 # Supports env override for docker: LOCAL_ALBERT_HOST=albert-server
-LOCAL_ALBERT_HOST = os.environ.get("LOCAL_ALBERT_HOST", "127.0.0.1")
+LOCAL_ALBERT_HOST = os.environ.get("LOCAL_ALBERT_HOST", "0.0.0.0")
 LOCAL_ALBERT_PORT = int(os.environ.get("LOCAL_ALBERT_PORT", "18090"))  # Fixed: use free port 18090 instead of conflicted 8080
 LOCAL_ALBERT_SCHEME = os.environ.get("LOCAL_ALBERT_SCHEME", "http")
 

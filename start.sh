@@ -16,7 +16,7 @@ log_error() { echo -e "${RED}[ERROR]${NC} $1"; }
 # Use 18090 for HTTP and 18443 for HTTPS which are free per ss scan.
 ALBERT_HTTP_PORT=${ALBERT_HTTP_PORT:-18090}
 ALBERT_HTTPS_PORT=${ALBERT_HTTPS_PORT:-18443}
-ALBERT_HOST=${ALBERT_HOST:-127.0.0.1}
+ALBERT_HOST=${ALBERT_HOST:-0.0.0.0}
 MITMPROXY_PORT=${MITMPROXY_PORT:-8082}
 MITMPROXY_WEB_PORT=${MITMPROXY_WEB_PORT:-8081}
 # Prod mode uses gunicorn (default), dev uses python dev server
@@ -102,7 +102,7 @@ start_albert() {
 start_mitmproxy() {
     log_info "Starting mitmproxy on port $MITMPROXY_PORT (web UI $MITMPROXY_WEB_PORT)..."
     pkill -f "mitmweb.*firmware_restore_proxy" 2>/dev/null || true
-    export LOCAL_ALBERT_HOST=127.0.0.1
+    export LOCAL_ALBERT_HOST=0.0.0.0
     export LOCAL_ALBERT_PORT=$ALBERT_HTTP_PORT
     export LOCAL_ALBERT_SCHEME=http
     mitmweb -s firmware_restore_proxy.py --set block_global=false --web-host 0.0.0.0 --web-port "$MITMPROXY_WEB_PORT" --listen-port "$MITMPROXY_PORT" > logs/mitmproxy.log 2>&1 &
